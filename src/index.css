@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Georgia", serif;
+
+  --color-white: rgb(var(--theme-white-rgb));
+  --color-black: rgb(var(--theme-black-rgb));
+
+  --color-bg-deep: var(--theme-bg-deep);
+  --color-bg-blue: var(--theme-bg-blue);
+  --color-accent-gold: var(--theme-accent-gold);
+  --color-gold-500: var(--theme-accent-gold);
+  --color-accent-cyan: var(--theme-accent-cyan);
+  --color-text-ivory: var(--theme-text-ivory);
+  --color-text-dim: var(--theme-dim);
+  --color-dim: var(--theme-dim);
+
+  --color-cosmic-900: var(--theme-bg-deep);
+  --color-cosmic-800: var(--theme-bg-blue);
+  --color-night-900: var(--theme-bg-blue);
+  --color-night-800: rgba(var(--theme-white-rgb), 0.03);
+  --color-smoke-500: var(--theme-dim);
+  --color-silver-300: var(--theme-text-ivory);
+  --color-ivory-100: var(--theme-text-ivory);
+  --color-cyan-glow: var(--theme-accent-cyan);
+}
+
+:root {
+  --theme-white-rgb: 255, 255, 255;
+  --theme-black-rgb: 0, 0, 0;
+
+  --theme-bg-deep: #0a0502;
+  --theme-bg-blue: #0c111d;
+  --theme-accent-gold: #d4af37;
+  --theme-accent-cyan: rgba(0, 212, 255, 0.4);
+  --theme-text-ivory: #f5f2ed;
+  --theme-dim: rgba(245, 242, 237, 0.6);
+
+  --theme-glass-bg: rgba(var(--theme-white-rgb), 0.03);
+  --theme-glass-hover: rgba(var(--theme-white-rgb), 0.08);
+  --theme-glass-border: rgba(var(--theme-white-rgb), 0.08);
+  --theme-cosmos-1: rgba(60, 20, 10, 0.4);
+  --theme-cosmos-2: rgba(12, 17, 29, 0.8);
+  --theme-nebula: rgba(0, 212, 255, 0.4);
+}
+
+html.light {
+  --theme-white-rgb: 0, 0, 0;
+  --theme-black-rgb: 255, 255, 255;
+
+  --theme-bg-deep: #f5f2ed;
+  --theme-bg-blue: #e8eaf0;
+  --theme-accent-gold: #a68420;
+  --theme-accent-cyan: rgba(0, 130, 180, 0.6);
+  --theme-text-ivory: #0a0502;
+  --theme-dim: rgba(10, 5, 2, 0.6);
+
+  --theme-glass-bg: rgba(var(--theme-white-rgb), 0.03);
+  --theme-glass-hover: rgba(var(--theme-white-rgb), 0.08);
+  --theme-glass-border: rgba(var(--theme-white-rgb), 0.15);
+  --theme-cosmos-1: rgba(180, 160, 140, 0.15);
+  --theme-cosmos-2: rgba(160, 170, 180, 0.25);
+  --theme-nebula: rgba(0, 150, 200, 0.15);
+}
+
+body {
+  @apply bg-bg-deep text-text-ivory font-sans antialiased selection:bg-accent-cyan/30;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-serif;
+}
+
+.glass-panel {
+  background: var(--theme-glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--theme-glass-border);
+  border-radius: 16px;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.pillar-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  border-left: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.pillar-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-dim);
+  margin-bottom: 8px;
+}
+
+.pillar-symbol {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.pillar-translation {
+  font-size: 12px;
+  color: var(--color-accent-gold);
+}
+
+.wuxing-node {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
