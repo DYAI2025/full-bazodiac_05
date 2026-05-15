@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X } from 'lucide-react';
-import { translate, BAZI_DESCRIPTIONS } from '../lib/mapping';
+import { translate, BAZI_DESCRIPTIONS, getElementColor } from '../lib/mapping';
 import { BaziPillar } from '../types';
 
 interface BaziModalProps {
@@ -98,7 +98,7 @@ export default function BaziModal({ pillar, label, onClose }: BaziModalProps) {
             <div>
               <div className="flex items-center gap-3 mb-2">
                  <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style={{ border: '1px solid var(--theme-glass-border)' }}>
-                    <div className="w-2 h-2 rounded-full bg-accent-cyan" />
+                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: getElementColor(pillar.element) }} />
                  </div>
                 <div>
                   <h4 className="text-sm font-medium text-text-ivory">Haupt-Element</h4>
@@ -128,11 +128,11 @@ export default function BaziModal({ pillar, label, onClose }: BaziModalProps) {
                    {pillar.hidden_stems.map((hs, i) => (
                      <div key={i} className="flex flex-col gap-2 p-4 rounded-lg border" style={{ backgroundColor: 'var(--theme-glass-bg)', borderColor: 'var(--theme-glass-border)' }}>
                         <div className="flex justify-between items-center">
-                          <span className="text-sm text-text-ivory font-serif">{translate(hs.stem)}</span>
-                          <div className="flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-accent-cyan inline-block"></span>
-                            <span className="text-[10px] uppercase tracking-wider text-dim">{translate(hs.element)}</span>
+                          <div className="flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full inline-block shadow-sm" style={{ backgroundColor: getElementColor(hs.element) }}></span>
+                            <span className="text-sm text-text-ivory font-serif">{translate(hs.stem)}</span>
                           </div>
+                          <span className="text-[10px] uppercase tracking-wider text-dim" style={{ color: getElementColor(hs.element) }}>{translate(hs.element)}</span>
                         </div>
                         <p className="text-xs text-dim leading-relaxed font-light">
                           {getDesc(hs.stem) || 'Keine weitere Beschreibung.'}

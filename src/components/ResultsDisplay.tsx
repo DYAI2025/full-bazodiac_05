@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AstroResultViewModel, BaziPillar } from '../types';
-import { translate } from '../lib/mapping';
+import { translate, getElementColor } from '../lib/mapping';
 import { Sparkles, AlertCircle, Compass, CircleDot, Activity, Info } from 'lucide-react';
 import BaziModal from './BaziModal';
 
@@ -193,7 +193,8 @@ export default function ResultsDisplay({ data, includeExtras }: Props) {
                             <span className="block text-[9px] uppercase tracking-wider text-dim mb-2">Verborgen:</span>
                             <div className="flex flex-wrap gap-2">
                               {pillar.hidden_stems.map((hs, i) => (
-                                <span key={i} className="text-[10px] px-2 py-0.5 bg-[var(--theme-glass-bg)] border border-[var(--theme-glass-border)] rounded-md text-text-ivory">
+                                <span key={i} className="text-[10px] px-2 py-0.5 bg-[var(--theme-glass-bg)] border border-[var(--theme-glass-border)] rounded-md text-text-ivory flex items-center gap-1.5" style={{ borderColor: `${getElementColor(hs.element)}50` }}>
+                                  <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: getElementColor(hs.element) }}></span>
                                   {translate(hs.stem)} ({translate(hs.element)})
                                 </span>
                               ))}
@@ -233,12 +234,7 @@ export default function ResultsDisplay({ data, includeExtras }: Props) {
                      const wPct = Math.min(100, (wValue / 15) * 100);
                      const bPct = Math.min(100, (bValue / 15) * 100);
                      
-                     let color = '#fff';
-                     if(elem === 'Water') color = '#3498db';
-                     if(elem === 'Fire') color = '#e74c3c';
-                     if(elem === 'Wood') color = '#2ecc71';
-                     if(elem === 'Earth') color = '#f1c40f';
-                     if(elem === 'Metal') color = '#95a5a6';
+                     const color = getElementColor(elem);
 
                      return (
                        <div key={elem} className="flex items-center gap-4">

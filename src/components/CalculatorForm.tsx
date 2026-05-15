@@ -50,13 +50,13 @@ export default function CalculatorForm({ onCalculate, isLoading }: Props) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!day || !month || !year || !selectedLoc) return;
-    if (!timeUnknown && (!hour || !minute)) return;
+    if (!timeUnknown && (hour === '' || minute === '')) return;
 
     onCalculate({
       day: parseInt(day, 10),
       month: parseInt(month, 10),
       year: parseInt(year, 10),
-      hour: timeUnknown ? 12 : parseInt(hour, 10), // Fallback noon
+      hour: timeUnknown ? 12 : parseInt(hour, 10),
       minute: timeUnknown ? 0 : parseInt(minute, 10),
       birth_time_known: !timeUnknown,
       place_label: selectedLoc.label,
@@ -134,7 +134,7 @@ export default function CalculatorForm({ onCalculate, isLoading }: Props) {
                >
                  <option value="" disabled>Stunde</option>
                  {Array.from({length: 24}, (_, i) => i).map(h => (
-                   <option key={h} value={h}>{h.toString().padStart(2, '0')}</option>
+                   <option key={h} value={h.toString()}>{h.toString().padStart(2, '0')}</option>
                  ))}
                </select>
                <select 
@@ -144,7 +144,7 @@ export default function CalculatorForm({ onCalculate, isLoading }: Props) {
                >
                  <option value="" disabled>Minute</option>
                  {Array.from({length: 60}, (_, i) => i).map(m => (
-                   <option key={m} value={m}>{m.toString().padStart(2, '0')}</option>
+                   <option key={m} value={m.toString()}>{m.toString().padStart(2, '0')}</option>
                  ))}
                </select>
              </div>

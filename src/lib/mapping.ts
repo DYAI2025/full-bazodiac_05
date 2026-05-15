@@ -188,9 +188,19 @@ export const BAZI_DESCRIPTIONS: Record<string, string> = {
   'Goat': 'Die Ziege (Wei) ist kreativ, mitfühlend, sanftmütig und schätzt Frieden. Sie hat einen Sinn für das Schöne.',
   'Monkey': 'Der Affe (Shen) ist clever, erfinderisch, wendig und humorvoll. Er löst Probleme mit Leichtigkeit.',
   'Rooster': 'Der Hahn (You) ist aufmerksam, ordentlich, direkt und stolz. Er liebt Klarheit und Pünktlichkeit.',
-  'Dog': 'Der Hund (Xu) ist loyal, gerechtigkeitsliebend, beschützend und ehrlich. Ein treuer Gefährte.',
   'Pig': 'Das Schwein (Hai) ist großzügig, genießerisch, aufrichtig und friedvoll. Es glaubt an das Gute.'
 };
+
+export function getElementColor(element: string): string {
+  switch (element) {
+    case 'Water': return '#3498db'; // blue
+    case 'Fire': return '#e74c3c'; // red
+    case 'Wood': return '#2ecc71'; // green
+    case 'Earth': return '#f1c40f'; // yellow
+    case 'Metal': return '#95a5a6'; // gray
+    default: return 'var(--theme-accent-cyan)';
+  }
+}
 
 export function translate(key: string): string {
   return DE_LOCALE[key] || key;
